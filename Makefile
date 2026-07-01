@@ -1,11 +1,12 @@
 CC = clang
-CFLAGS = -Wall -Werror -Wextra -std=c99
+CFLAGS = -Wall -Werror -Wextra -std=gnu99
 TARGET_Q1 = ./build/Quest_1
 TARGET_Q2 = ./build/Quest_2
+TARGET_Q3 = ./build/Quest_3
 
-.PHONY: all src/door_struct src/list_test clean
+.PHONY: all door_struct list_test stack_test clean
 
-all: src/door_struct src/list_test
+all: door_struct list_test stack_test
 
 door_struct: src/dmanager_module.c
 	@mkdir -p build
@@ -14,6 +15,10 @@ door_struct: src/dmanager_module.c
 list_test: src/list.c src/list_test.c
 	@mkdir -p build
 	$(CC) $(CFLAGS) src/list.c src/list_test.c -o $(TARGET_Q2)
+
+stack_test: src/stack.c src/stack_test.c
+	@mkdir -p build
+	$(CC) $(CFLAGS) src/stack.c src/stack_test.c -o $(TARGET_Q3)
 
 clean:
 	rm -rf build
